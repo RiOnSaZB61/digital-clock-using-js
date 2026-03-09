@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: comic sans ms, cursive;
+            background: linear-gradient(to right,#00c6ff, #98cc96);
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            margin-top: 50px;
+            font-size: 40px;
+            text-shadow: 2px 2px 5px rgb(235, 0,0);
+        }
+        
+        .Clock {
+            margin-top: 40px;
+            font-size: 60px;
+            font-weight: bold;
+            color: #ffffff;
+            background: rgba(0,0,0,0.4);
+            display: inline-block;
+            padding: 20px 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px #000;
+            transition: 0.3s;
+        }
+
+        .Clock:hover {
+            transform: scale(1.1);
+            background: rgba(75, 108, 218, 0.6);
+        }
+
+        p{
+            color: white;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    
+    <h1>⏰ My Digital Clock ⏰</h1>
+    <p>Watch how Javascript updates time every second!</p>
+
+    <div id="MyClockDisplay" class="Clock"></div>
+
+    <script>
+        function showTime() {
+            var date =new Date();
+            var h = date.getHours();
+            var m =date.getMinutes();
+            var s = date.getSeconds();
+            var session = "AM";
+
+            if (h == 0) {
+                h=12;
+            }
+
+            if (h > 12) {
+                h = h -12;
+                session = "PM"
+            }
+
+            h = (h < 10) ? "0" + h : h;
+            m = (m < 10) ? "0" + m : m;
+            s = (s < 10) ? "0" + s : s;
+
+            var time = h + ":" + m + ":" + s + " " + session;
+            document.getElementById("MyClockDisplay").innerText = time;
+            setTimeout(showTime, 1000);
+
+        }
+
+        showTime();
+    </script>
+</body>
+</html>
